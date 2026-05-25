@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relax & Glow – Glow Skin</title>
+<style>
+/* ============================================================
+   GLOW SKIN – v5 Kontrasztos, köralapú, arany-fekete luxury
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --void:        #050505;
+  --deep:        #0a0a0a;
+  --dark:        #111;
+  --cream:       #fff8ee;        /* tiszta krém – jól olvasható */
+  --cream-dim:   #e8ddd0;        /* altölt krém */
+  --gold:        #C9A84C;
+  --gold-bright: #F0C84A;        /* élénk arany */
+  --gold-pale:   #F8E08A;        /* világos arany */
+  --gold-dark:   #8a6520;
+  --gold-ring:   #D4A840;        /* kör-keret arany */
+  --text-main:   #f0e8d8;        /* KONTRASZTOS fehér-krém folyószöveg */
+  --text-sub:    #c8b898;        /* alcím – elég kontrasztos */
+  --text-dim:    #8a7860;        /* csak metadata */
+  --border-gold: rgba(201,168,76,0.55);
+  --glow-sm:     0 0 18px rgba(201,168,76,0.28);
+  --glow-md:     0 0 35px rgba(201,168,76,0.22), 0 4px 20px rgba(0,0,0,0.7);
+  --glow-img:    0 4px 24px rgba(201,168,76,0.20), 0 0 0 3px rgba(201,168,76,0.30);
+  --nav-h:       104px;
+  --btn-h:       50px;
+  --r-img:       10px;
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  background: var(--void);
+  color: var(--text-main);         /* kontrasztos alap szöveg */
+  font-family:'Montserrat',sans-serif;
+  font-weight:400;                 /* vastagabb mint 300 */
+  line-height:1.75;
+  overflow-x:hidden;
+  padding-top:var(--nav-h);
+  /* Háttérkép: feltöltött arany-csillogós textúra */
+  background-image: url('Hatter.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+/* Sötét overlay a háttérre, hogy szöveg olvasható maradjon */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;
+  background: rgba(5,5,5,0.82);
+  pointer-events:none;
+}
+/* Minden tartalom a z-index:1 fölé */
+body > *{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-thumb{background:var(--gold-dark)}
+
+/* ── ANIMATIONS ── */
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes goldSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 20px rgba(201,168,76,0.3)}50%{box-shadow:0 0 45px rgba(201,168,76,0.55)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+
+/* ── SCROLL PROGRESS ── */
+#spr{position:fixed;top:0;left:0;z-index:400;height:2px;width:0%;
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold-bright),var(--gold-pale),var(--gold-bright),var(--gold-dark));
+  pointer-events:none;transition:width .08s linear}
+
+/* ═══ NAVIGATION ═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  background:rgba(5,5,5,0.97);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,168,76,0.25);
+}
+nav::after{
+  content:'';position:absolute;bottom:0;left:5%;right:5%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,0.4),transparent);
+}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:62px}
+.nav-logo{display:flex;align-items:center}
+.nav-logo-img{
+  height:46px;width:auto;
+  filter:brightness(1.1) drop-shadow(0 0 12px rgba(201,168,76,0.4));
+  transition:filter .3s
+}
+.nav-logo-img:hover{filter:brightness(1.3) drop-shadow(0 0 22px rgba(201,168,76,0.65))}
+
+/* Nav book button */
+.nav-book{
+  font-family:'Cinzel',serif;font-size:0.6rem;font-weight:700;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--void);
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold-bright),var(--gold-pale));
+  padding:0.6rem 1.5rem;min-height:var(--btn-h);
+  border:none;cursor:pointer;display:inline-flex;align-items:center;
+  transition:box-shadow .3s,transform .2s;white-space:nowrap
+}
+.nav-book:hover{box-shadow:var(--glow-sm);transform:translateY(-1px)}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--gold-bright);transition:all .3s}
+
+/* Category bar */
+.cat-bar{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  background:rgba(8,6,0,0.95);
+  border-bottom:1px solid rgba(201,168,76,0.18);
+}
+.cat-btn{
+  position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:0.65rem 1.2rem;background:none;border:none;
+  cursor:pointer;text-align:center;
+  transition:background .2s;text-decoration:none;min-height:44px;
+}
+.cat-btn::after{
+  content:'';position:absolute;bottom:0;left:20%;right:20%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform .3s;transform-origin:center
+}
+.cat-btn:hover{background:rgba(201,168,76,0.07)}
+.cat-btn:hover::after,.cat-btn.active::after{transform:scaleX(1)}
+.cb-name{
+  font-family:'Cinzel',serif;font-size:0.6rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--cream);display:block                /* FEHÉR – kontrasztos */
+}
+.cb-sub{font-size:0.5rem;color:var(--text-sub);letter-spacing:0.06em;display:block;margin-top:1px}
+
+/* Dropdown */
+.has-sub{position:relative}
+.cat-dropdown{
+  position:absolute;top:100%;left:50%;
+  transform:translateX(-50%) translateY(-8px);
+  background:rgba(6,4,0,0.99);
+  border:1px solid rgba(201,168,76,0.2);
+  border-top:2px solid var(--gold);
+  min-width:215px;padding:0.5rem 0;
+  opacity:0;visibility:hidden;
+  transition:opacity .25s,transform .25s,visibility .25s;
+  z-index:400;backdrop-filter:blur(20px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.95)
+}
+.has-sub:hover .cat-dropdown{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.cat-dropdown a{
+  display:block;padding:0.6rem 1.3rem;
+  font-family:'Cinzel',serif;font-size:0.56rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text-sub);transition:all .2s;white-space:nowrap
+}
+.cat-dropdown a:hover{color:var(--gold-pale);padding-left:1.7rem}
+
+/* Mobile menu */
+.mob-menu{
+  display:none;flex-direction:column;
+  background:rgba(5,4,0,0.99);
+  border-top:1px solid rgba(201,168,76,0.15);
+  max-height:75vh;overflow-y:auto
+}
+.mob-menu.open{display:flex}
+.mob-link{
+  padding:0 2rem;min-height:48px;line-height:48px;
+  font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--cream);                 /* FEHÉR – kontrasztos */
+  border-bottom:1px solid rgba(201,168,76,0.1);
+  background:none;border-left:none;border-right:none;
+  cursor:pointer;text-align:left;display:block;
+  transition:color .2s,background .2s
+}
+.mob-link:hover{color:var(--gold-bright);background:rgba(201,168,76,0.06)}
+
+/* ═══ HERO ══════════════════════════════════════════════════ */
+.hero{
+  position:relative;
+  min-height:calc(100vh - var(--nav-h));
+  display:flex;align-items:center;
+  overflow:hidden;background:transparent
+}
+.hero-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 30%;opacity:0.45;z-index:0
+}
+.hero-img-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(108deg,rgba(5,5,5,0.97) 0%,rgba(5,5,5,0.88) 40%,rgba(5,5,5,0.55) 70%,rgba(5,5,5,0.1) 100%),
+    radial-gradient(ellipse at 20% 60%,rgba(201,168,76,0.07) 0%,transparent 55%)
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:4rem max(2rem,calc((100vw - 1120px)/2));
+  max-width:min(700px,62vw)
+}
+.h-tag{
+  font-family:'Cinzel',serif;font-size:0.62rem;font-weight:600;
+  letter-spacing:0.5em;text-transform:uppercase;color:var(--gold-bright);
+  margin-bottom:1.4rem;animation:fu .8s ease .3s both
+}
+.h-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.8rem,4.5vw,3rem);  /* NAGYOBB */
+  font-weight:700;line-height:1.2;letter-spacing:0.03em;
+  color:var(--cream);margin-bottom:1rem;
+  animation:fu .8s ease .5s both;
+  text-shadow:0 2px 20px rgba(0,0,0,0.8)
+}
+.h-title em{
+  font-style:normal;
+  background:linear-gradient(120deg,var(--gold-dark) 0%,var(--gold-pale) 45%,var(--gold-bright) 70%,var(--gold-dark) 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 5s linear infinite
+}
+.h-sub{
+  font-size:0.95rem;font-weight:400;color:var(--cream-dim);  /* vastagabb, világosabb */
+  max-width:460px;line-height:1.8;margin-bottom:2.8rem;
+  animation:fu .8s ease .7s both
+}
+.h-btns{display:flex;gap:1.2rem;flex-wrap:wrap;animation:fu .8s ease .9s both}
+.h-div{position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(transparent,var(--void));z-index:2}
+
+/* ═══ BUTTONS ════════════════════════════════════════════════ */
+.btn-glow{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(201,168,76,0.12);
+  border:1px solid rgba(201,168,76,0.65);
+  color:var(--gold-pale);              /* KONTRASZTOS arany */
+  padding:0.85rem 2.2rem;min-height:var(--btn-h);
+  font-family:'Cinzel',serif;font-size:0.62rem;font-weight:700;
+  letter-spacing:0.26em;text-transform:uppercase;
+  cursor:pointer;
+  transition:background .3s,border-color .3s,box-shadow .3s,transform .2s
+}
+.btn-glow:hover{
+  background:rgba(201,168,76,0.2);border-color:var(--gold-bright);
+  box-shadow:0 0 30px rgba(201,168,76,0.35),inset 0 0 20px rgba(201,168,76,0.08);
+  transform:translateY(-2px)
+}
+.btn-go{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,168,76,0.4);color:var(--cream);  /* FEHÉR */
+  padding:0.85rem 2.2rem;min-height:var(--btn-h);
+  font-family:'Cinzel',serif;font-size:0.62rem;font-weight:600;
+  letter-spacing:0.2em;text-transform:uppercase;
+  background:transparent;cursor:pointer;
+  transition:border-color .3s,color .3s,box-shadow .3s,transform .2s
+}
+.btn-go:hover{border-color:var(--gold);color:var(--gold-pale);box-shadow:0 0 22px rgba(201,168,76,0.2);transform:translateY(-2px)}
+
+/* Card button */
+.btn-want{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(201,168,76,0.1);
+  border:1px solid rgba(201,168,76,0.5);
+  color:var(--gold-pale);              /* KONTRASZTOS */
+  padding:0.75rem 1.6rem;min-height:var(--btn-h);
+  font-family:'Cinzel',serif;font-size:0.58rem;font-weight:600;
+  letter-spacing:0.18em;text-transform:uppercase;
+  cursor:pointer;width:100%;margin-top:auto;
+  transition:background .3s,border-color .3s,box-shadow .3s
+}
+.btn-want:hover{
+  background:rgba(201,168,76,0.2);border-color:var(--gold-bright);
+  box-shadow:0 0 22px rgba(201,168,76,0.3)
+}
+.btn-big{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,168,76,0.5);color:var(--gold-pale);
+  padding:0.9rem 2.8rem;min-height:var(--btn-h);
+  font-family:'Cinzel',serif;font-size:0.64rem;font-weight:700;
+  letter-spacing:0.22em;text-transform:uppercase;
+  background:rgba(201,168,76,0.08);cursor:pointer;
+  transition:border-color .3s,box-shadow .4s,background .3s
+}
+.btn-big:hover{
+  border-color:var(--gold);
+  box-shadow:0 0 35px rgba(201,168,76,0.3),inset 0 0 25px rgba(201,168,76,0.07);
+  background:rgba(201,168,76,0.13)
+}
+
+/* ═══ LAYOUT ═════════════════════════════════════════════════ */
+.sec{padding:6rem 2rem;position:relative}
+.si{max-width:1120px;margin:0 auto}
+.sec-dk{background:rgba(6,4,0,0.7);backdrop-filter:blur(2px)}
+.sec-bk{background:transparent}
+.sec-rc{
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(201,168,76,0.07) 0%,transparent 65%),
+  rgba(5,4,0,0.65);
+  backdrop-filter:blur(1px)
+}
+.glow-divider{
+  width:100%;height:1px;position:relative;margin:0;background:transparent;overflow:visible
+}
+.glow-divider::before{
+  content:'';position:absolute;left:10%;right:10%;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,0.5),transparent);
+  filter:blur(0.4px)
+}
+.glow-divider::after{
+  content:'';position:absolute;left:25%;right:25%;top:-1px;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,0.18),transparent);
+  filter:blur(2px)
+}
+
+/* Labels & titles – NAGYOBB, KONTRASZTOSABB */
+.s-lbl{
+  font-family:'Cinzel',serif;font-size:0.62rem;font-weight:600;
+  letter-spacing:0.5em;text-transform:uppercase;
+  color:var(--gold-bright);display:block;margin-bottom:1rem;  /* ÉLÉNK ARANY */
+  text-shadow:0 0 15px rgba(201,168,76,0.4)
+}
+.s-ttl{
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.4rem,3vw,2.2rem);  /* NAGYOBB */
+  font-weight:700;                       /* VASTAGABB */
+  color:var(--cream);line-height:1.2;
+  margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.05em;
+  text-shadow:0 2px 20px rgba(0,0,0,0.6)
+}
+.gold-line{
+  width:90px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:1.2rem 0;filter:blur(0.3px)
+}
+.gold-line.c{margin:1.2rem auto}
+
+/* Page header */
+.pg-hdr{
+  position:relative;padding:5.5rem 2rem 4rem;min-height:220px;
+  display:flex;align-items:flex-end;overflow:hidden;background:transparent;
+}
+.pg-hdr::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 20% 60%,rgba(201,168,76,0.07) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 30%,rgba(201,168,76,0.04) 0%,transparent 50%);
+  pointer-events:none
+}
+.pg-hdr::after{
+  content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,0.35),transparent);
+  filter:blur(0.5px)
+}
+.pg-hi{max-width:1120px;margin:0 auto;position:relative;z-index:2;width:100%}
+.bc{font-size:0.6rem;letter-spacing:0.14em;color:var(--text-sub);margin-bottom:1rem}
+.bc a,.bc span{color:var(--text-sub);transition:color .2s;cursor:pointer}
+.bc a:hover,.bc span:hover{color:var(--gold-bright)}
+.pg-ttl{
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.5rem,4.5vw,2.8rem);font-weight:700;  /* VASTAGABB */
+  color:var(--cream);line-height:1.1;margin-bottom:0.6rem;
+  text-transform:uppercase;letter-spacing:0.04em;
+  text-shadow:0 0 50px rgba(201,168,76,0.2)
+}
+.pg-sub{font-size:0.88rem;font-weight:400;color:var(--text-main);max-width:500px;line-height:1.75}
+
+/* Stat strip */
+.stat-strip{display:flex;justify-content:center;flex-wrap:wrap;background:rgba(4,3,0,0.8);backdrop-filter:blur(4px);position:relative}
+.stat-strip::before,.stat-strip::after{content:'';position:absolute;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent)}
+.stat-strip::before{top:0}
+.stat-strip::after{bottom:0}
+.stat-item{padding:2rem 3rem;text-align:center;position:relative;flex:1;min-width:120px}
+.stat-item::after{content:'';position:absolute;right:0;top:25%;bottom:25%;width:1px;background:linear-gradient(to bottom,transparent,rgba(201,168,76,0.25),transparent)}
+.stat-item:last-child::after{display:none}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;
+  color:var(--gold-bright);display:block;line-height:1;
+  text-shadow:0 0 25px rgba(201,168,76,0.45)
+}
+.stat-lbl{
+  font-family:'Cinzel',serif;font-size:0.56rem;font-weight:600;  /* vastagabb */
+  color:var(--cream);letter-spacing:0.18em;text-transform:uppercase;
+  margin-top:0.4rem;display:block
+}
+
+/* ═══ KEZELÉS KÁRTYÁK – köralap kép, aranykerettel ═════════ */
+.tg{display:grid;grid-template-columns:repeat(2,1fr);gap:3rem;margin-top:3rem}
+@media(max-width:640px){.tg{grid-template-columns:1fr;gap:2.5rem}}
+
+.tc{
+  background:rgba(8,6,0,0.75);
+  border:1px solid rgba(201,168,76,0.15);
+  position:relative;overflow:visible;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:2.5rem 1.5rem 2rem;
+  transition:transform .4s ease,border-color .4s,box-shadow .4s;
+  backdrop-filter:blur(4px)
+}
+.tc:hover{
+  transform:translateY(-8px);
+  border-color:rgba(201,168,76,0.4);
+  box-shadow:0 12px 50px rgba(0,0,0,0.7),0 0 40px rgba(201,168,76,0.12)
+}
+/* Arany izzás hover */
+.tc::after{
+  content:'';position:absolute;bottom:-2rem;left:10%;right:10%;height:50px;
+  background:radial-gradient(ellipse at 50% 100%,rgba(201,168,76,0.14) 0%,transparent 70%);
+  filter:blur(10px);opacity:0;transition:opacity .5s;pointer-events:none
+}
+.tc:hover::after{opacity:1}
+
+/* ── KÖR ALAKÚ KÉP ARANYKERETTEL ── */
+.tc-img-real{
+  width:160px;height:160px;
+  border-radius:50%;
+  overflow:hidden;
+  flex-shrink:0;
+  margin-bottom:1.5rem;
+  /* Arany gyűrű */
+  border:3px solid var(--gold-ring);
+  box-shadow:
+    0 0 0 6px rgba(201,168,76,0.12),
+    0 0 0 7px rgba(201,168,76,0.08),
+    0 6px 30px rgba(201,168,76,0.3),
+    0 0 60px rgba(201,168,76,0.1);
+  animation:goldPulse 4s ease-in-out infinite;
+  position:relative;z-index:1
+}
+.tc-img-real img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease;
+  filter:brightness(0.9) saturate(0.95)
+}
+.tc:hover .tc-img-real img{transform:scale(1.06);filter:brightness(1.0) saturate(1.05)}
+
+/* Emoji fallback */
+.tc-img{
+  width:130px;height:130px;border-radius:50%;
+  border:3px solid var(--gold-ring);
+  box-shadow:0 0 0 5px rgba(201,168,76,0.12),0 6px 25px rgba(201,168,76,0.28);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;font-size:2.5rem;background:rgba(201,168,76,0.06);
+  animation:goldPulse 4s ease-in-out infinite
+}
+
+.tc-body{width:100%;display:flex;flex-direction:column;align-items:center;flex:1}
+
+.tc-cat{
+  font-family:'Cinzel',serif;font-size:0.62rem;font-weight:700;
+  letter-spacing:0.32em;text-transform:uppercase;
+  color:var(--gold-bright);display:block;margin-bottom:0.35rem;
+  text-shadow:0 0 12px rgba(201,168,76,0.4)
+}
+.tc-it{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.08rem;color:var(--cream);margin-bottom:0.2rem
+}
+.tc-nm{
+  font-family:'Cinzel',serif;font-size:0.56rem;font-weight:600;  /* vastagabb */
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--text-sub);margin-bottom:1rem;display:block
+}
+.tc-desc{
+  font-size:0.85rem;font-weight:400;            /* vastagabb, olvasható */
+  color:var(--text-main);                        /* kontrasztos */
+  line-height:1.75;margin-bottom:1.4rem;flex:1
+}
+
+/* ═══ SZOLGÁLTATÁS KÁRTYÁK (sdg/sd) ════════════════════════ */
+.sdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:3rem}
+@media(max-width:640px){.sdg{grid-template-columns:1fr;gap:3.5rem}}
+
+.sd{
+  background:rgba(8,6,0,0.75);
+  border:1px solid rgba(201,168,76,0.15);
+  padding:2rem;position:relative;display:flex;flex-direction:column;
+  transition:transform .4s ease,border-color .4s,box-shadow .4s;
+  backdrop-filter:blur(4px)
+}
+.sd:hover{
+  transform:translateY(-5px);
+  border-color:rgba(201,168,76,0.35);
+  box-shadow:0 10px 40px rgba(0,0,0,0.7),0 0 30px rgba(201,168,76,0.1)
+}
+.sd::after{
+  content:'';position:absolute;bottom:-1.5rem;left:5%;right:5%;height:50px;
+  background:radial-gradient(ellipse at 50% 100%,rgba(201,168,76,0.09) 0%,transparent 70%);
+  filter:blur(10px);opacity:0;transition:opacity .5s;pointer-events:none
+}
+.sd:hover::after{opacity:1}
+
+/* SD képek – lekerekített sarok, arany árnyék */
+.sd-img-wrap{
+  width:100%;height:210px;overflow:hidden;margin-bottom:1.4rem;
+  border-radius:var(--r-img);
+  box-shadow:0 4px 24px rgba(201,168,76,0.16),0 0 0 1px rgba(201,168,76,0.12);
+  flex-shrink:0
+}
+.sd-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease,filter .4s;
+  filter:brightness(0.88) saturate(0.92)
+}
+.sd:hover .sd-img-wrap img{transform:scale(1.04);filter:brightness(0.97) saturate(1.02)}
+
+.sd-img-placeholder{
+  width:100%;height:210px;margin-bottom:1.4rem;
+  border-radius:var(--r-img);
+  border:1px solid rgba(201,168,76,0.2);
+  background:rgba(201,168,76,0.03);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:0.5rem;
+  color:var(--text-sub);font-size:0.72rem;text-align:center
+}
+.sd-img-placeholder span{font-size:2rem;opacity:0.2}
+
+.sd-ttl{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.35rem;color:var(--cream);margin-bottom:0.2rem
+}
+.sd-sub{
+  font-family:'Cinzel',serif;font-size:0.56rem;font-weight:600;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--text-sub);margin-bottom:0.9rem;display:block
+}
+.sd-price{
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+  color:var(--gold-bright);margin-bottom:0.8rem;display:block;
+  text-shadow:0 0 12px rgba(201,168,76,0.3)
+}
+.sd p{font-size:0.82rem;font-weight:400;color:var(--text-main);line-height:1.8;margin-bottom:0.8rem;flex:1}
+.sd-meta{display:flex;gap:0.9rem;flex-wrap:wrap;margin-bottom:0.8rem}
+.sd-meta span{font-size:0.64rem;font-weight:500;color:var(--text-sub)}
+.sd-meta span::before{content:'✦ ';color:var(--gold-bright);font-size:0.48rem}
+.kont{font-size:0.68rem;color:var(--text-sub);border-left:1px solid rgba(201,168,76,0.3);padding-left:0.7rem;margin-top:0.7rem}
+
+/* 5-pont sablon */
+.tx-info{width:100%;border-collapse:collapse;margin:1.2rem 0}
+.tx-info tr{border-bottom:1px solid rgba(201,168,76,0.08)}
+.tx-info tr:last-child{border-bottom:none}
+.tx-info td{padding:0.65rem 0.5rem;font-size:0.78rem;vertical-align:top;line-height:1.6}
+.tx-info td:first-child{
+  font-family:'Cinzel',serif;font-size:0.58rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--gold-bright);white-space:nowrap;padding-right:1.2rem;width:38%
+}
+.tx-info td:last-child{color:var(--text-main);font-weight:400}
+
+/* ═══ TABS ══════════════════════════════════════════════════ */
+.tabs{
+  display:flex;flex-wrap:wrap;
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  margin-bottom:3rem;
+  background:rgba(201,168,76,0.03)
+}
+.tb{
+  background:none;border:none;padding:0.9rem 1.4rem;
+  font-family:'Cinzel',serif;font-size:0.58rem;font-weight:600;  /* vastagabb */
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--text-sub);cursor:pointer;position:relative;min-height:44px;
+  transition:color .25s
+}
+.tb::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-bright),transparent);
+  transform:scaleX(0);transition:transform .25s
+}
+.tb.active{color:var(--gold-bright)}
+.tb.active::after{transform:scaleX(1)}
+.tb:hover{color:var(--cream)}
+.tbc{display:none}
+.tbc.active{display:block;animation:fu .35s ease}
+
+/* ═══ TABLES ════════════════════════════════════════════════ */
+.ltw,.ptw{overflow-x:auto}
+.lt,.pt{width:100%;border-collapse:collapse;font-size:0.82rem}
+.lt thead th,.pt thead th{
+  padding:0.9rem 1.1rem;text-align:left;
+  font-family:'Cinzel',serif;font-size:0.56rem;font-weight:700;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold-bright);
+  border-bottom:1px solid rgba(201,168,76,0.3)
+}
+.lt thead th:not(:first-child),.pt thead th:last-child{text-align:right}
+.lt tbody tr,.pt tbody tr{border-bottom:1px solid rgba(201,168,76,0.06);transition:background .15s}
+.lt tbody tr:hover,.pt tbody tr:hover{background:rgba(201,168,76,0.05)}
+.lt td{padding:0.75rem 1.1rem;color:var(--text-main);font-weight:400}
+.pt td{padding:0.75rem 1.1rem}
+.lt td:not(:first-child){text-align:right;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold-pale)}
+.pt td:last-child{text-align:right;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold-pale);white-space:nowrap}
+.lcat td,.pcat td{
+  padding-top:1.4rem !important;padding-bottom:0.35rem !important;
+  font-family:'Cinzel',serif !important;font-size:0.56rem !important;font-weight:700 !important;
+  letter-spacing:0.2em !important;text-transform:uppercase !important;
+  color:rgba(201,168,76,0.65) !important
+}
+.lt tr.hi td,.pt tr.hi td{background:rgba(201,168,76,0.08) !important}
+
+/* ═══ PACKAGE CARDS ═════════════════════════════════════════ */
+.pkg-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2.5rem;margin-top:2rem}
+@media(max-width:640px){.pkg-g{grid-template-columns:1fr}}
+.pkg{
+  background:rgba(8,6,0,0.75);border:1px solid rgba(201,168,76,0.18);
+  padding:2.5rem 1.5rem;text-align:center;position:relative;
+  transition:transform .4s,border-color .4s,box-shadow .4s;
+  backdrop-filter:blur(4px)
+}
+.pkg:hover{transform:translateY(-5px);border-color:rgba(201,168,76,0.4);box-shadow:0 10px 40px rgba(0,0,0,0.7),0 0 35px rgba(201,168,76,0.12)}
+.pkg.feat{border-color:rgba(201,168,76,0.45)}
+.pkg.feat::after{
+  content:'LEGJOBB AJÁNLAT';position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold-bright),var(--gold-pale));
+  color:var(--void);font-family:'Cinzel',serif;font-size:0.46rem;font-weight:700;
+  letter-spacing:0.18em;padding:0.22rem 1.2rem;white-space:nowrap
+}
+.pkg-nm{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--cream);margin-bottom:0.4rem;letter-spacing:0.04em}
+.pkg-pr{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--gold-bright);margin:0.9rem 0;text-shadow:0 0 20px rgba(201,168,76,0.3)}
+.pkg-pr small{font-size:0.9rem;color:var(--text-sub);font-family:'Montserrat',sans-serif;font-weight:400}
+.pkg-ds{font-size:0.8rem;font-weight:400;color:var(--text-main);margin-bottom:1.2rem}
+.pkg ul{list-style:none;text-align:left;margin-bottom:1.4rem}
+.pkg ul li{font-size:0.78rem;font-weight:400;color:var(--text-main);padding:0.32rem 0;border-bottom:1px solid rgba(201,168,76,0.07);display:flex;gap:0.6rem;align-items:center}
+.pkg ul li::before{content:'✦';color:var(--gold-bright);font-size:0.5rem;flex-shrink:0}
+
+/* ═══ ABOUT ════════════════════════════════════════════════ */
+.abl{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+@media(max-width:768px){.abl{grid-template-columns:1fr;gap:3rem}}
+.abiw{position:relative}
+.ab-ph{
+  width:100%;aspect-ratio:3/4;
+  border:1px solid rgba(201,168,76,0.2);border-radius:var(--r-img);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1rem;color:var(--text-sub);text-align:center;font-size:0.78rem;
+  background:rgba(201,168,76,0.03)
+}
+.ab-ph .ic{font-size:3rem;opacity:0.22}
+.c-tl{position:absolute;top:-10px;left:-10px;width:50px;height:50px;border-top:1px solid rgba(201,168,76,0.5);border-left:1px solid rgba(201,168,76,0.5)}
+.c-br{position:absolute;bottom:-10px;right:-10px;width:50px;height:50px;border-bottom:1px solid rgba(201,168,76,0.5);border-right:1px solid rgba(201,168,76,0.5)}
+.crd-g{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.8rem 0}
+@media(max-width:480px){.crd-g{grid-template-columns:1fr}}
+.crd{padding:1rem;border-bottom:1px solid rgba(201,168,76,0.12);transition:border-color .3s}
+.crd:hover{border-color:rgba(201,168,76,0.35)}
+.crd-yr{font-family:'Cinzel',serif;font-size:0.56rem;font-weight:600;color:var(--gold-bright);letter-spacing:0.1em;margin-bottom:0.2rem}
+.crd-nm{font-size:0.8rem;font-weight:400;color:var(--cream)}
+
+/* ═══ GALLERY ═══════════════════════════════════════════════ */
+.gal-section-title{
+  font-family:'Cinzel',serif;font-size:0.66rem;font-weight:700;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold-bright);margin:3rem 0 1.5rem;
+  display:flex;align-items:center;gap:1.5rem;
+  text-shadow:0 0 12px rgba(201,168,76,0.3)
+}
+.gal-section-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(201,168,76,0.3),transparent)}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem}
+@media(max-width:600px){.gg{grid-template-columns:repeat(2,1fr);gap:6px}}
+.gi{aspect-ratio:1;position:relative;overflow:hidden;cursor:pointer;transition:transform .4s;border-radius:8px;box-shadow:0 2px 16px rgba(0,0,0,0.6)}
+.gi:hover{transform:scale(1.02)}
+.gi-empty{background:rgba(201,168,76,0.03);border:1px solid rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;color:var(--text-sub);font-size:0.65rem;text-align:center}
+.gi-ic{font-size:1.8rem;opacity:0.18}
+.gal-img{width:100%;height:100%;object-fit:cover;filter:brightness(0.85) saturate(0.88);transition:filter .4s}
+.gi:hover .gal-img{filter:brightness(0.95) saturate(1.0)}
+.gi-ov{position:absolute;inset:0;background:rgba(5,5,5,0.45);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .35s;font-family:'Cinzel',serif;font-size:0.56rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-bright)}
+.gi:hover .gi-ov{opacity:1}
+
+/* ═══ CONTACT ═══════════════════════════════════════════════ */
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+@media(max-width:768px){.cl{grid-template-columns:1fr;gap:3rem}}
+.cii{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.3rem}
+.ci-ic{width:40px;height:40px;flex-shrink:0;border:1px solid rgba(201,168,76,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--gold-bright)}
+.ci-tx{font-size:0.82rem;font-weight:400;color:var(--text-main);line-height:1.6}
+.ci-tx strong{display:block;color:var(--gold-pale);font-weight:600;margin-bottom:0.15rem;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;font-family:'Cinzel',serif}
+.ht{width:100%;font-size:0.8rem;margin-top:1rem}
+.ht tr td{padding:0.45rem 0;color:var(--text-main);border-bottom:1px solid rgba(201,168,76,0.07)}
+.ht tr td:last-child{text-align:right;color:var(--cream)}
+.map-ph{height:180px;border:1px solid rgba(201,168,76,0.15);border-radius:var(--r-img);margin-top:1.5rem;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.6rem;color:var(--text-sub);font-size:0.78rem;text-align:center;background:rgba(201,168,76,0.03)}
+.fg{margin-bottom:0.9rem}
+.fg label{display:block;font-size:0.58rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-bright);font-family:'Cinzel',serif;margin-bottom:0.4rem}
+.fg input,.fg select,.fg textarea{
+  width:100%;background:rgba(255,255,255,0.03);
+  border:none;border-bottom:1px solid rgba(201,168,76,0.25);
+  color:var(--cream);padding:0.75rem 0;min-height:44px;
+  font-family:'Montserrat',sans-serif;font-size:0.84rem;font-weight:400;
+  outline:none;transition:border-color .2s;-webkit-appearance:none;border-radius:0
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(201,168,76,0.6)}
+.fg select option{background:var(--deep);color:var(--cream)}
+.fg textarea{height:110px;resize:vertical;min-height:110px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:480px){.fr{grid-template-columns:1fr}}
+.gdr{display:flex;gap:0.7rem;align-items:flex-start;font-size:0.7rem;font-weight:400;color:var(--text-sub);line-height:1.5;margin-top:0.5rem}
+.gdr input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:var(--gold-bright);margin-top:1px}
+.gdr a{color:var(--gold-pale)}
+
+/* ═══ MODAL ════════════════════════════════════════════════ */
+.mo{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.94);align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px)}
+.mo.open{display:flex}
+.modal{
+  background:rgba(8,6,0,0.98);
+  border:1px solid rgba(201,168,76,0.2);
+  max-width:580px;width:100%;max-height:90vh;overflow-y:auto;
+  padding:2.5rem;position:relative;animation:fu .3s ease;
+  box-shadow:0 0 80px rgba(201,168,76,0.12),0 30px 80px rgba(0,0,0,0.95)
+}
+.modal::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.6),transparent)}
+.m-x{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--text-sub);font-size:1.5rem;cursor:pointer;line-height:1;transition:color .2s;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.m-x:hover{color:var(--gold-bright)}
+.m-cat{font-family:'Cinzel',serif;font-size:0.56rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:0.5rem}
+.modal h3{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:var(--cream);margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.04em}
+.m-it{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--gold-pale);margin-bottom:1rem}
+.m-meta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(201,168,76,0.12)}
+.m-meta span{font-size:0.72rem;font-weight:500;color:var(--text-sub)}
+.m-meta span::before{content:'✦ ';color:var(--gold-bright);font-size:0.5rem}
+.modal p{font-size:0.82rem;font-weight:400;color:var(--text-main);line-height:1.85;margin-bottom:0.8rem}
+.m-st{font-family:'Cinzel',serif;font-size:0.56rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-bright);margin:1.2rem 0 0.6rem}
+
+/* ═══ RESULT / GIFT ═════════════════════════════════════════ */
+.result-strip{position:relative;overflow:hidden;height:460px;background:var(--void)}
+.result-strip img{width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:0.42}
+.result-strip-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(108deg,rgba(5,5,5,0.97) 0%,rgba(5,5,5,0.65) 50%,rgba(5,5,5,0.18) 100%);
+  display:flex;align-items:center;padding:0 max(2rem,calc((100vw - 1120px)/2))
+}
+.result-strip-text{max-width:520px}
+.gift-section{
+  background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(201,168,76,0.08) 0%,transparent 60%),
+  rgba(5,4,0,0.7);
+  backdrop-filter:blur(2px);
+  padding:6rem 2rem;text-align:center
+}
+.gift-img{max-width:260px;margin:0 auto 2rem;border-radius:var(--r-img);filter:drop-shadow(0 8px 28px rgba(201,168,76,0.28))}
+
+/* Hero images */
+.hero-img-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(108deg,rgba(5,5,5,0.97) 0%,rgba(5,5,5,0.87) 38%,rgba(5,5,5,0.5) 68%,rgba(5,5,5,0.1) 100%)}
+.gal-img{width:100%;height:100%;object-fit:cover}
+.nav-logo-img{height:44px;width:auto}
+.lf-l{display:flex;flex-direction:column;gap:0.85rem;margin:1.5rem 0}
+.lf{display:flex;align-items:flex-start;gap:0.9rem;font-size:0.82rem;font-weight:400;color:var(--text-main)}
+.lf-ic{width:26px;height:26px;flex-shrink:0;border:1px solid rgba(201,168,76,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--gold-bright);margin-top:2px}
+
+/* ═══ FOOTER ═════════════════════════════════════════════════ */
+footer{background:rgba(4,3,0,0.9);backdrop-filter:blur(4px);padding:5rem 2rem 2.5rem;text-align:center;position:relative}
+footer::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent)}
+.f-orn{font-size:3rem;color:var(--gold-dark);opacity:0.15;line-height:1;margin-bottom:1rem}
+.f-logo{font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;color:var(--cream);margin-bottom:0.3rem;letter-spacing:0.1em;text-transform:uppercase;text-shadow:0 0 30px rgba(201,168,76,0.2)}
+.f-sub{font-family:'Cinzel',serif;font-size:0.5rem;font-weight:600;letter-spacing:0.45em;text-transform:uppercase;color:var(--text-sub);margin-bottom:2rem}
+.f-nav{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;list-style:none;margin-bottom:2rem}
+.f-nav a{font-family:'Cinzel',serif;font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sub);transition:color .2s}
+.f-nav a:hover{color:var(--gold-bright)}
+.f-line{width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.5),transparent);margin:1.5rem auto}
+.f-copy{font-size:0.62rem;font-weight:400;color:var(--text-dim);opacity:0.7}
+.f-jogi{font-size:0.6rem;color:var(--text-sub);margin-top:0.6rem}
+.f-jogi a{color:var(--gold-dark);transition:color .2s}
+.f-jogi a:hover{color:var(--gold-bright)}
+
+/* ═══ JOGI ══════════════════════════════════════════════════ */
+.jogi-block{border-left:1px solid rgba(201,168,76,0.2);padding:2.5rem 2.5rem 2.5rem 3rem;margin-bottom:3rem;position:relative}
+.jogi-block::before{content:'';position:absolute;top:0;left:-1px;width:1px;height:60px;background:linear-gradient(to bottom,var(--gold-bright),rgba(201,168,76,0.1))}
+.jogi-block h2{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--cream);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.4rem}
+.jogi-block h3{font-family:'Cinzel',serif;font-size:0.72rem;font-weight:700;color:var(--gold-bright);letter-spacing:0.12em;text-transform:uppercase;margin:1.8rem 0 0.6rem}
+.jogi-block p{font-size:0.82rem;font-weight:400;color:var(--text-main);line-height:1.85;margin-bottom:0.8rem}
+.jogi-block ul{list-style:none;padding:0}
+.jogi-block ul li{font-size:0.8rem;font-weight:400;color:var(--text-main);padding:0.35rem 0;border-bottom:1px solid rgba(201,168,76,0.07);display:flex;gap:0.7rem}
+.jogi-block ul li::before{content:'›';color:var(--gold-bright);flex-shrink:0}
+
+/* ═══ UTILITY ═══════════════════════════════════════════════ */
+.ll{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:768px){.ll{grid-template-columns:1fr;gap:2.5rem}}
+
+@media(max-width:960px){
+  :root{--nav-h:60px}
+  .cat-bar{display:none}
+  .hamburger{display:flex}
+  .nav-top{height:60px}
+  .cat-dropdown{display:none}
+}
+@media(max-width:768px){
+  .sec{padding:4rem 1.5rem}
+  .pg-hdr{padding:4.5rem 1.5rem 3rem}
+  .stat-strip{flex-direction:column}
+  .stat-item::after{display:none}
+  .stat-item{border-bottom:1px solid rgba(201,168,76,0.1)}
+  .hero-content{max-width:100%;padding:3.5rem 1.5rem;min-width:0}
+  .result-strip{height:320px}
+  .tg{gap:2rem}
+  .tc-img-real{width:130px;height:130px}
+}
+@media(max-width:480px){
+  .fr,.crd-g,.tg,.pkg-g,.sdg,.ll{grid-template-columns:1fr}
+  .h-btns{flex-direction:column;align-items:flex-start}
+  .h-btns .btn-glow,.h-btns .btn-go{width:100%}
+  .tc-img-real{width:120px;height:120px}
+}
+</style>
+
+
+</head>
+<body>
+<nav id="nb">
+<div class="nav-top">
+  <a href="index.html" class="nav-logo"><img src="GlowSkin_Fonix_jo.png" alt="Glow Skin" class="nav-logo-img"></a>
+  <div class="nav-right">
+    <a href="kapcsolat.html" class="nav-book">Book Your Glow</a>
+    <div class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+</div>
+<div class="cat-bar">
+    <a href="arcapolas.html" class="cat-btn has-sub">
+      <span class="cb-name">Glow Up ▾</span><span class="cb-sub">Fiatalítás</span>
+      <div class="cat-dropdown">
+        <a href="anti-ageing.html">Anti-Ageing Kezelés</a>
+        <a href="lezeres-fiatalitas.html">Lézeres Bőrfiatalítás</a>
+        <a href="termikus-ionizacio.html">Termikus Ionizáció</a>
+      </div>
+    </a>
+    <a href="fix-the-glow.html" class="cat-btn has-sub">
+      <span class="cb-name">Fix The Glow ▾</span><span class="cb-sub">Problémakezelés</span>
+      <div class="cat-dropdown">
+        <a href="carbon-peeling.html">Carbon Peeling</a>
+        <a href="hydra-tisztitas.html">Hydra Tisztítás</a>
+        <a href="oxypod.html">Oxypod Kezelés</a>
+      </div>
+    </a>
+    <a href="relax-glow.html" class="cat-btn">
+      <span class="cb-name">Relax &amp; Glow</span><span class="cb-sub">Masszázs</span>
+    </a>
+    <a href="take-glow.html" class="cat-btn">
+      <span class="cb-name">Take The Glow</span><span class="cb-sub">Azonnali</span>
+    </a>
+    <a href="deep-glow.html" class="cat-btn has-sub">
+      <span class="cb-name">Deep Glow ▾</span><span class="cb-sub">Tűs Kezelés</span>
+      <div class="cat-dropdown">
+        <a href="tus-mezoterapia.html">Tűs Mezoterápia</a>
+        <a href="tu-nelkuli-mezo.html">Tű Nélküli Mezoterápia</a>
+        <a href="rf-mezoterapia.html">RF Mezoterápia</a>
+      </div>
+    </a>
+    <a href="testkezeles.html" class="cat-btn">
+      <span class="cb-name">Body Glow</span><span class="cb-sub">Testkezelés</span>
+    </a>
+    <a href="szortelenites.html" class="cat-btn has-sub">
+      <span class="cb-name">Laser Glow ▾</span><span class="cb-sub">Szőrtelenítés</span>
+      <div class="cat-dropdown">
+        <a href="szortelenites.html#tab-ln">Női árak</a>
+        <a href="szortelenites.html#tab-lf">Férfi árak</a>
+        <a href="szortelenites.html#tab-ls">Sorozatajánlatok</a>
+      </div>
+    </a>
+    <a href="arlista.html" class="cat-btn has-sub">
+      <span class="cb-name">Árlista ▾</span><span class="cb-sub">Árak &amp; Csomagok</span>
+      <div class="cat-dropdown">
+        <a href="arlista.html#tab-aa">Arcápolás árak</a>
+        <a href="arlista.html#tab-at">Body Glow árak</a>
+        <a href="arlista.html#tab-as">Laser Glow árak</a>
+        <a href="arlista.html#tab-ac">Összes csomag</a>
+      </div>
+    </a>
+</div>
+<div class="mob-menu" id="mob">
+  <a href="index.html" class="mob-link">Főoldal</a>
+  <a href="arcapolas.html" class="mob-link">── Arcápolás áttekintő</a>
+  <a href="anti-ageing.html" class="mob-link">&nbsp;&nbsp;&nbsp;Anti-Ageing Kezelés</a>
+  <a href="lezeres-fiatalitas.html" class="mob-link">&nbsp;&nbsp;&nbsp;Lézeres Bőrfiatalítás</a>
+  <a href="termikus-ionizacio.html" class="mob-link">&nbsp;&nbsp;&nbsp;Termikus Ionizáció</a>
+  <a href="fix-the-glow.html" class="mob-link">── Fix The Glow</a>
+  <a href="carbon-peeling.html" class="mob-link">&nbsp;&nbsp;&nbsp;Carbon Peeling</a>
+  <a href="hydra-tisztitas.html" class="mob-link">&nbsp;&nbsp;&nbsp;Hydra Tisztítás</a>
+  <a href="oxypod.html" class="mob-link">&nbsp;&nbsp;&nbsp;Oxypod Kezelés</a>
+  <a href="relax-glow.html" class="mob-link">── Relax &amp; Glow – Masszázs</a>
+  <a href="take-glow.html" class="mob-link">── Take The Glow – Azonnali</a>
+  <a href="deep-glow.html" class="mob-link">── Deep Glow – Mezoterápia</a>
+  <a href="tus-mezoterapia.html" class="mob-link">&nbsp;&nbsp;&nbsp;Tűs Mezoterápia</a>
+  <a href="tu-nelkuli-mezo.html" class="mob-link">&nbsp;&nbsp;&nbsp;Tű Nélküli Mezoterápia</a>
+  <a href="rf-mezoterapia.html" class="mob-link">&nbsp;&nbsp;&nbsp;RF Mezoterápia</a>
+  <a href="testkezeles.html" class="mob-link">── Body Glow – Testkezelés</a>
+  <a href="szortelenites.html" class="mob-link">── Laser Glow – Szőrtelenítés</a>
+  <a href="szortelenites.html#tab-ln" class="mob-link">&nbsp;&nbsp;&nbsp;Női árak</a>
+  <a href="szortelenites.html#tab-lf" class="mob-link">&nbsp;&nbsp;&nbsp;Férfi árak</a>
+  <a href="szortelenites.html#tab-ls" class="mob-link">&nbsp;&nbsp;&nbsp;Sorozatajánlatok</a>
+  <a href="arlista.html" class="mob-link">── Árlista &amp; Csomagok</a>
+  <a href="arlista.html#tab-at" class="mob-link">&nbsp;&nbsp;&nbsp;Body Glow árak</a>
+  <a href="arlista.html#tab-as" class="mob-link">&nbsp;&nbsp;&nbsp;Laser Glow árak</a>
+  <a href="arlista.html#tab-ac" class="mob-link">&nbsp;&nbsp;&nbsp;Összes csomag</a>
+  <a href="rolam.html" class="mob-link">── Rólam</a>
+  <a href="galeria.html" class="mob-link">── Galéria</a>
+  <a href="kapcsolat.html" class="mob-link">── Kapcsolat &amp; Foglalás</a>
+</div>
+</nav>
+<div class="pg-hdr" style="background:linear-gradient(105deg,rgba(10,10,10,.96) 0%,rgba(10,10,10,.78) 50%,rgba(10,10,10,.5) 100%),url('Gemini_Generated_Image_mlxtsxmlxtsxmlxt.png') center/cover no-repeat;">
+  <div class="pg-hi">
+    <div class="bc"><a href="index.html">Főoldal</a> › <a href="arcapolas.html">Arcápolás</a> › Relax &amp; Glow</div>
+    <h1 class="pg-ttl">Relax &amp; Glow</h1>
+    <p class="pg-sub">'Manual Glow Sculpt' – Fasciális arcmasszázs, természetes lifting</p>
+  </div>
+</div>
+<section class="sec sec-bk"><div class="si">
+  <div class="tabs">
+    <button class="tb " data-tab="glow-up" onclick="openTab('glow-up')">✦ Glow Up</button>
+    <button class="tb " data-tab="fix-glow" onclick="openTab('fix-glow')">✦ Fix The Glow</button>
+    <button class="tb active" data-tab="relax-glow" onclick="openTab('relax-glow')">✦ Relax &amp; Glow</button>
+    <button class="tb " data-tab="take-glow" onclick="openTab('take-glow')">✦ Take The Glow</button>
+    <button class="tb " data-tab="deep-glow" onclick="openTab('deep-glow')">✦ Deep Glow</button>
+  </div>
+  <div id="tab-glow-up" class="tbc">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:3rem" class="ll">
+      <div>
+        <span class="s-lbl">Glow Up – Fiatalítás</span>
+        <h3 style="font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gl);margin-bottom:.5rem">'The Timeless Glow'</h3>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gb);margin-bottom:1rem">Anti-Aging kezelések a természetes szépségért</p>
+        <div class="gold-line"></div>
+        <p style="font-size:.82rem;color:var(--mu);line-height:1.9">Kollagénstimuláló, ránccsökkentő és bőrfeszesítő kezelések – a természetes fiatalság megőrzéséért. Személyre szabott protokoll, amellyel az idő visszafordítható.</p>
+      </div>
+      <div style="position:relative;overflow:hidden;height:320px">
+        <img src="Gemini_Generated_Image_l4fppwl4fppwl4fp__1_.png" alt="Glow Up Anti-Aging" style="width:100%;height:100%;object-fit:cover;object-position:center top">
+        <div style="position:absolute;inset:0;background:linear-gradient(to left,transparent,rgba(8,8,8,.3))"></div>
+      </div>
+    </div>
+    <div class="sdg">
+      <div class="sd" onclick="openModal('antiaging')" style="cursor:pointer" data-href="anti-ageing.html">
+        <div class="sd-img-wrap"><img src="Gemini_Generated_Image_l4fppwl4fppwl4fp__1_.png" alt="Anti-Ageing Kezelés"></div>
+        <span class="sd-price">16 000 Ft-tól</span>
+        <div class="sd-ttl">'The Timeless Glow'</div><div class="sd-sub">Anti-Ageing Kezelés</div>
+        <p>Komplex bőrfiatalító protokoll peptidek, hialuronsav és antioxidáns hatóanyagok kombinációjával. Csökkenti a ráncokat, visszaállítja a rugalmasságot.</p>
+        <div class="sd-meta"><span>60 perc</span><span>35+ korosztály</span><span>4–6 alkalom</span></div>
+        <div class="kont">⚠ Aktív gyulladás, implantátum, terhesség esetén konzultáció szükséges</div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+      <div class="sd" onclick="openModal('lazerfjuv')" style="cursor:pointer" data-href="lezeres-fiatalitas.html">
+        <div class="sd-img-wrap" style="background:linear-gradient(135deg,#0a0800,#1a1400);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:180px">
+            <defs><linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B6914"/><stop offset="50%" stop-color="#F5DFA0"/><stop offset="100%" stop-color="#8B6914"/></linearGradient></defs>
+            <ellipse cx="150" cy="90" rx="110" ry="70" stroke="url(#lg2)" stroke-width="0.8" fill="none" opacity=".5"/>
+            <line x1="80" y1="60" x2="220" y2="60" stroke="#C9A84C" stroke-width="0.5" opacity=".3"/>
+            <line x1="80" y1="90" x2="220" y2="90" stroke="#C9A84C" stroke-width="0.5" opacity=".3"/>
+            <line x1="80" y1="120" x2="220" y2="120" stroke="#C9A84C" stroke-width="0.5" opacity=".3"/>
+            <path d="M 100 150 Q 150 30 200 150" stroke="url(#lg2)" stroke-width="1.5" fill="none"/>
+            <circle cx="150" cy="90" r="8" fill="#C9A84C" opacity=".8"/>
+            <text x="150" y="168" text-anchor="middle" font-family="Cinzel,serif" font-size="9" fill="#C9A84C" letter-spacing="3" opacity=".7">LASER LIFT</text>
+          </svg>
+        </div>
+        <span class="sd-price">22 000 Ft-tól</span>
+        <div class="sd-ttl">'Deep Glow Lift'</div><div class="sd-sub">Lézeres Bőrfiatalítás</div>
+        <p>Nem invazív lézerkezelés, amely serkenti a kollagéntermelést, eltünteti a finom vonalakat. Bőrtalotás és stimuláció.</p>
+        <div class="sd-meta"><span>50 perc</span><span>Enyhe redness</span><span>3–5 alkalom</span></div>
+        <div class="kont">⚠ Aktív gyulladás, implantátum, terhesség, epilepszia esetén ellenjavallt</div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+      <div class="sd" onclick="openModal('termikus')" style="cursor:pointer" data-href="termikus-ionizacio.html">
+        <div class="sd-img-wrap" style="background:linear-gradient(135deg,#0e0900,#1c1200);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:180px">
+            <defs><radialGradient id="rg1" cx="50%" cy="50%"><stop offset="0%" stop-color="#F5DFA0" stop-opacity=".9"/><stop offset="100%" stop-color="#8B6914" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="150" cy="90" r="55" fill="url(#rg1)" opacity=".25"/>
+            <circle cx="150" cy="90" r="40" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity=".5"/>
+            <path d="M 120 70 Q 150 50 180 70 Q 195 90 180 110 Q 150 130 120 110 Q 105 90 120 70" stroke="#E8C97A" stroke-width="1" fill="none" opacity=".7"/>
+            <text x="150" y="85" text-anchor="middle" font-family="Cinzel,serif" font-size="8" fill="#E8C97A" letter-spacing="1">THERMAL</text>
+            <text x="150" y="98" text-anchor="middle" font-family="Cinzel,serif" font-size="8" fill="#E8C97A" letter-spacing="1">IONIZATION</text>
+            <text x="150" y="165" text-anchor="middle" font-family="Cinzel,serif" font-size="9" fill="#C9A84C" letter-spacing="3" opacity=".7">HARD &amp; SOFT</text>
+          </svg>
+        </div>
+        <span class="sd-price">19 000 Ft-tól</span>
+        <div class="sd-ttl">'Thermal Glow'</div><div class="sd-sub">Termikus Ionizáció (Hard &amp; Soft)</div>
+        <p>Hőenergiával serkenti a sejtek megújulását, feszesíti a bőrt, javítja a mikrocirkulációt. Hard és Soft változatban.</p>
+        <div class="sd-meta"><span>55 perc</span><span>Petyhüdt bőr</span><span>6–8 alkalom</span></div>
+        <div class="kont">⚠ Fémimplantátum, pacemaker, terhesség esetén ellenjavallt</div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-fix-glow" class="tbc">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:3rem" class="ll">
+      <div>
+        <span class="s-lbl">Fix The Glow – Problémakezelés</span>
+        <h3 style="font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gl);margin-bottom:.5rem">'Pure Black Glow'</h3>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gb);margin-bottom:1rem">Mélytisztítás, pórusfeszesítés, bőregyenlítés</p>
+        <div class="gold-line"></div>
+        <p style="font-size:.82rem;color:var(--mu);line-height:1.9">Célzott kezelések az egyenetlen bőrtónus, tág pórusok, akné és hegesedés ellen. Carbon peeling, Hydra és Oxypod technológiákkal.</p>
+      </div>
+      <div style="position:relative;overflow:hidden;height:320px">
+        <img src="Gemini_Generated_Image_jnj1qcjnj1qcjnj1.png" alt="Pure Black Glow Carbon Peeling" style="width:100%;height:100%;object-fit:cover;object-position:center">
+        <div style="position:absolute;inset:0;background:linear-gradient(to left,transparent,rgba(8,8,8,.3))"></div>
+      </div>
+    </div>
+    <div class="sdg">
+      <div class="sd" onclick="openModal('carbon')" style="cursor:pointer" data-href="carbon-peeling.html">
+        <div class="sd-img-wrap"><img src="Gemini_Generated_Image_jnj1qcjnj1qcjnj1.png" alt="Carbon Peeling Pure Black Glow"></div>
+        <span class="sd-price">18 000 Ft-tól</span>
+        <div class="sd-ttl">'Pure Black Glow'</div><div class="sd-sub">Carbon Peeling</div>
+        <p>Szénpor és lézerimpulzusok kombinációjával mélyrehatóan tisztítja a bőrt. Pórusfeszesítés és scar treatment.</p>
+        <div class="sd-meta"><span>45 perc</span><span>Zsíros, kombinált bőr</span><span>3–6 alkalom</span></div>
+        <div class="kont">⚠ Terhesség, napégés, fotodermatózis esetén ellenjavallt</div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+      <div class="sd" onclick="openModal('hydra')" style="cursor:pointer" data-href="hydra-tisztitas.html">
+        <div class="sd-img-wrap"><img src="Gemini_Generated_Image_mlxtsxmlxtsxmlxt.png" alt="Bright and Glow Hydra Tisztítás"></div>
+        <span class="sd-price">12 000 Ft-tól</span>
+        <div class="sd-ttl">'Bright &amp; Glow'</div><div class="sd-sub">Hydra Tisztítás</div>
+        <p>Vákuum és hidratáló szérum kombinációjával távolítja el a szennyeződéseket. Azonnali ragyogást ad.</p>
+        <div class="sd-meta"><span>60 perc</span><span>Minden bőrtípus</span><span>Fájdalommentes</span></div>
+        <div class="kont">⚠ Aktív akne, rosacea esetén konzultáció szükséges</div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+      <div class="sd" onclick="openModal('oxypod')" style="cursor:pointer" data-href="oxypod.html">
+        <div class="sd-img-wrap" style="background:linear-gradient(135deg,#080800,#14100a);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:180px">
+            <defs><linearGradient id="oxg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B6914"/><stop offset="50%" stop-color="#E8C97A"/><stop offset="100%" stop-color="#8B6914"/></linearGradient></defs>
+            <circle cx="150" cy="90" r="65" stroke="url(#oxg)" stroke-width="0.8" fill="none" opacity=".4"/>
+            <circle cx="150" cy="90" r="45" fill="rgba(201,168,76,0.08)"/>
+            <path d="M130 80 Q150 50 170 80 Q185 90 170 100 Q150 130 130 100 Q115 90 130 80" stroke="#E8C97A" stroke-width="1.2" fill="none" opacity=".6"/>
+            <circle cx="150" cy="90" r="8" fill="url(#oxg)" opacity=".9"/>
+            <text x="150" y="160" text-anchor="middle" font-family="Cinzel,serif" font-size="9" fill="#C9A84C" letter-spacing="3" opacity=".7">OXY GLOW</text>
+            <text x="150" y="170" text-anchor="middle" font-family="Cinzel,serif" font-size="7" fill="#A07830" letter-spacing="2" opacity=".5">OXYGEN INFUSION</text>
+          </svg>
+        </div>
+        <span class="sd-price">14 000 Ft-tól</span>
+        <div class="sd-ttl">'Oxy Glow'</div><div class="sd-sub">Oxypod Kezelés</div>
+        <p>Oxigén és aktív összetevők segítségével mélyreható bőrmegújítás. Fényes és rugalmas bőrfelszín.</p>
+        <div class="sd-meta"><span>50 perc</span><span>Fáradt, fakó bőr</span><span>1–3 alkalom</span></div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-relax-glow" class="tbc active">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:3rem" class="ll">
+      <div>
+        <span class="s-lbl">Relax &amp; Glow – Masszázs</span>
+        <h3 style="font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gl);margin-bottom:.5rem">'Manual Glow Sculpt'</h3>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gb);margin-bottom:1rem">Fasciális arcmasszázs – természetes lifting</p>
+        <div class="gold-line"></div>
+        <p style="font-size:.82rem;color:var(--mu);line-height:1.9">A manuális arcmasszázs a fascia lazításával természetes lifting hatást ér el. Fájdalommentes, mélyen relaxáló, azonnali frissesség érzésével jár.</p>
+      </div>
+      <div style="position:relative;overflow:hidden;height:320px">
+        <img src="Gemini_Generated_Image_mlxtsxmlxtsxmlxt.png" alt="Fasciális Arcmasszázs" style="width:100%;height:100%;object-fit:cover">
+        <div style="position:absolute;inset:0;background:linear-gradient(to left,transparent,rgba(8,8,8,.3))"></div>
+      </div>
+    </div>
+    <div class="sdg">
+      <div class="sd" onclick="openModal('fascialis')">
+        <div class="sd-img-wrap"><img src="Gemini_Generated_Image_mlxtsxmlxtsxmlxt.png" alt="Manual Glow Sculpt Fasciális Arcmasszázs"></div>
+        <span class="sd-price">10 000 Ft-tól</span>
+        <div class="sd-ttl">'Manual Glow Sculpt'</div><div class="sd-sub">Fasciális Arcmasszázs</div>
+        <p>Mélyreható manuális technika a fascia felszabadítására. Természetes lifting hatás, feszültségoldás minden korosztálynak.</p>
+        <div class="sd-meta"><span>45 perc</span><span>Minden korosztály</span><span>Fájdalommentes</span></div>
+        <div class="kont">⚠ Friss sérülések, aktív gyulladás, botox után 2 hétig nem ajánlott</div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-take-glow" class="tbc">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:3rem" class="ll">
+      <div>
+        <span class="s-lbl">Take The Glow – Azonnali Ragyogás</span>
+        <h3 style="font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gl);margin-bottom:.5rem">'Instant Glow'</h3>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gb);margin-bottom:1rem">Azonnal látható eredmény – esemény előtt is tökéletes</p>
+        <div class="gold-line"></div>
+        <p style="font-size:.82rem;color:var(--mu);line-height:1.9">Egy fontos esemény előtt? Ezek a kezelések egyetlen alkalom alatt azonnali, fotóérett ragyogást biztosítanak.</p>
+      </div>
+      <div style="position:relative;overflow:hidden;height:320px">
+        <img src="Gemini_Generated_Image_a9try5a9try5a9tr.png" alt="Instant Glow eredmény" style="width:100%;height:100%;object-fit:cover;object-position:center top">
+        <div style="position:absolute;inset:0;background:linear-gradient(to left,transparent,rgba(8,8,8,.3))"></div>
+      </div>
+    </div>
+    <div class="sdg">
+      <div class="sd" onclick="openModal('hydra')" style="cursor:pointer" data-href="hydra-tisztitas.html">
+        <div class="sd-img-wrap"><img src="Gemini_Generated_Image_mlxtsxmlxtsxmlxt.png" alt="Hydra Glow azonnali"></div>
+        <span class="sd-price">12 000 Ft-tól</span>
+        <div class="sd-ttl">'Hydra Glow'</div><div class="sd-sub">Hydra Tisztítás – Azonnali verzió</div>
+        <p>Esemény előtti ideális választás – azonnali, látványos ragyogást biztosít egyetlen kezeléssel.</p>
+        <div class="sd-meta"><span>60 perc</span><span>Azonnal látható</span><span>Egyszeri is tökéletes</span></div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+      <div class="sd" onclick="openModal('oxypod')" style="cursor:pointer" data-href="oxypod.html">
+        <div class="sd-img-wrap"><img src="Gemini_Generated_Image_a9try5a9try5a9tr.png" alt="Oxy Instant Glow"></div>
+        <span class="sd-price">14 000 Ft-tól</span>
+        <div class="sd-ttl">'Oxy Instant Glow'</div><div class="sd-sub">Oxypod Kezelés</div>
+        <p>Oxigénes bőrmegújítás – azonnali fény, rugalmasság és frissesség. Az esemény előtti szépítkezés fegyvere.</p>
+        <div class="sd-meta"><span>50 perc</span><span>Azonnali hatás</span><span>Minden bőrtípus</span></div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-deep-glow" class="tbc">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:3rem" class="ll">
+      <div>
+        <span class="s-lbl">Deep Glow – Tűs Kezelések</span>
+        <h3 style="font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gl);margin-bottom:.5rem">'Smooth Glow Therapy'</h3>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gb);margin-bottom:1rem">Mezoterápia – vitamindús koktélok a bőr mélyébe</p>
+        <div class="gold-line"></div>
+        <p style="font-size:.82rem;color:var(--mu);line-height:1.9">A mezoterápia a bőr mélyebb rétegeibe juttatja a fiatalságot visszaadó hatóanyagokat. Tűs és tű nélküli változatban is elérhető.</p>
+      </div>
+      <div style="position:relative;overflow:hidden;height:320px">
+        <img src="Gemini_Generated_Image_mq0m3imq0m3imq0m__2_.png" alt="Deep Glow Mezoterápia" style="width:100%;height:100%;object-fit:cover;object-position:center">
+        <div style="position:absolute;inset:0;background:linear-gradient(to left,transparent,rgba(8,8,8,.3))"></div>
+      </div>
+    </div>
+    <div class="sdg">
+      <div class="sd" onclick="openModal('mezo')" style="cursor:pointer" data-href="tus-mezoterapia.html">
+        <div class="sd-img-wrap"><img src="Gemini_Generated_Image_lu3r6blu3r6blu3r.png" alt="Tűs Mezoterápia Deep Glow Smooth"></div>
+        <span class="sd-price">24 000 Ft-tól</span>
+        <div class="sd-ttl">'Deep Glow Smooth'</div><div class="sd-sub">Tűs Mezoterápia</div>
+        <p>Micro-injekciókkal juttatja a bőr mélyrétegeibe a vitaminokat, peptideket és hialuronsavat. Látványos fiatalító hatás.</p>
+        <div class="sd-meta"><span>45 perc</span><span>Enyhe kellemetlen érzés</span><span>4–6 alkalom</span></div>
+        <div class="kont">⚠ Terhesség, véralvadásgátló kezelés, aktív herpes esetén ellenjavallt</div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+      <div class="sd" onclick="openModal('mezo_tn')" style="cursor:pointer" data-href="tu-nelkuli-mezo.html">
+        <div class="sd-img-wrap"><img src="Gemini_Generated_Image_mq0m3imq0m3imq0m__2_.png" alt="Tű Nélküli Mezoterápia"></div>
+        <span class="sd-price">18 000 Ft-tól</span>
+        <div class="sd-ttl">'Needle-Free Glow'</div><div class="sd-sub">Tű Nélküli Mezoterápia</div>
+        <p>Elektroporáció technológiával tű nélkül juttatja a hatóanyagokat a bőrbe. Fájdalommentes – ideális tűfélő vendégeknek.</p>
+        <div class="sd-meta"><span>50 perc</span><span>Fájdalommentes</span><span>3–5 alkalom</span></div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+      <div class="sd" onclick="openModal('rf_mezo')" style="cursor:pointer" data-href="rf-mezoterapia.html">
+        <div class="sd-img-wrap" style="background:linear-gradient(135deg,#0a0800,#181000);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:180px">
+            <defs><linearGradient id="rfg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6B4A0E"/><stop offset="50%" stop-color="#E8C97A"/><stop offset="100%" stop-color="#6B4A0E"/></linearGradient></defs>
+            <ellipse cx="150" cy="90" rx="100" ry="60" stroke="url(#rfg)" stroke-width="0.8" fill="none" opacity=".5"/>
+            <path d="M 80 90 Q 100 60 120 90 Q 140 120 160 90 Q 180 60 200 90 Q 220 120 240 90" stroke="url(#rfg)" stroke-width="1.5" fill="none"/>
+            <circle cx="80" cy="90" r="3" fill="#C9A84C"/>
+            <circle cx="120" cy="90" r="3" fill="#C9A84C"/>
+            <circle cx="160" cy="90" r="3" fill="#C9A84C"/>
+            <circle cx="200" cy="90" r="3" fill="#C9A84C"/>
+            <circle cx="240" cy="90" r="3" fill="#C9A84C"/>
+            <text x="150" y="162" text-anchor="middle" font-family="Cinzel,serif" font-size="9" fill="#C9A84C" letter-spacing="3" opacity=".7">RF GLOW FUSION</text>
+          </svg>
+        </div>
+        <span class="sd-price">20 000 Ft-tól</span>
+        <div class="sd-ttl">'RF Glow Fusion'</div><div class="sd-sub">RF Mezoterápia</div>
+        <p>Rádiófrekvenciás energia + hatóanyag-bevitel kombinációja. Feszesít, hidratál, csökkenti a ráncokat.</p>
+        <div class="sd-meta"><span>60 perc</span><span>Kellemes melegérzet</span><span>4–6 alkalom</span></div>
+        <div class="kont">⚠ Fémimplantátum, pacemaker, terhesség esetén ellenjavallt</div>
+        <div style="margin-top:1.1rem"><button class="btn-want">I Want This Glow</button></div>
+      </div>
+    </div>
+  </div>
+
+</div></section>
+<section class="sec sec-rc" style="text-align:center"><div class="si">
+  <a href="kapcsolat.html" class="btn-big">[  Book Your Glow | Kapcsolat  ]</a>
+</div></section>
+<footer>
+<div class="f-orn">❧</div>
+<div class="f-logo">Glow Skin</div>
+<div class="f-sub">Arc- és Testszépítészet</div>
+<div style="margin-bottom:1.8rem"><a href="kapcsolat.html" class="btn-big">[  Book Your Glow | Kapcsolat  ]</a></div>
+<ul class="f-nav"><li><a href="index.html">Főoldal</a></li><li><a href="arcapolas.html">Glow Menu</a></li><li><a href="testkezeles.html">Body Glow</a></li><li><a href="szortelenites.html">Laser Glow</a></li><li><a href="arlista.html">Árlista</a></li><li><a href="rolam.html">Rólam</a></li><li><a href="galeria.html">Galéria</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul>
+<div class="f-line"></div>
+<div class="f-jogi"><a href="jogi.html">Adatkezelési tájékoztató</a> &nbsp;·&nbsp; <a href="jogi.html">Impresszum</a> &nbsp;·&nbsp; <a href="jogi.html">Cookie tájékoztató</a></div>
+<p class="f-copy" style="margin-top:.8rem">© 2025 Glow Skin Arc- és Testszépítészet · Minden jog fenntartva</p>
+</footer>
+<div class="mo" id="mo" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="m-x" onclick="closeModal()">×</button><div id="mb"></div></div>
+<script>var MD={
+carbon:{cat:'Fix The Glow',title:'Pure Black Glow',it:'Carbon Peeling',meta:['45 perc','18 000 Ft-tól','3–6 alkalom','Fájdalommentes'],desc:'Szénpor és lézerimpulzusok kombinációjával mélyrehatóan tisztítja a bőrt. Pórusfeszesítés és scar treatment.',ss:[{t:'Kinek ajánlott?',p:'Zsíros, kombinált, tág pórusú bőrre. Akné hajlamú bőrtípusoknak.'},{t:'Hogyan zajlik?',p:'Szénporréteget viszünk fel az arcra, majd a lézer elpárologtatja, magával vive a szennyeződéseket.'},{t:'Kontraindikációk',p:'Terhesség, napégett bőr, aktív bőrgyulladás, fotodermatózis.'}]},
+antiaging:{cat:'Glow Up',title:'The Timeless Glow',it:'Anti-Ageing Kezelés',meta:['60 perc','16 000 Ft-tól','4–6 alkalom','35+ korosztálynak'],desc:'Komplex bőrfiatalító protokoll peptidek, hialuronsav és antioxidáns hatóanyagok kombinációjával.',ss:[{t:'Kinek ajánlott?',p:'Ráncokkal, petyhüdt bőrrel, fakó arcszínnel küzdőknek.'},{t:'Várható eredmény',p:'Már az első alkalomtól frissebb bőr. Teljes kúra után látványosan fiatalosabb megjelenés.'},{t:'Kontraindikációk',p:'Aktív gyulladás, terhesség, implantátum esetén konzultáció szükséges.'}]},
+mezo:{cat:'Deep Glow',title:'Deep Glow Smooth',it:'Tűs Mezoterápia',meta:['45 perc','24 000 Ft-tól','4–6 alkalom','Enyhe kellemetlen érzés'],desc:'Micro-injekciókkal juttatja a bőr mélyrétegeibe a vitaminokat, peptideket és hialuronsavat.',ss:[{t:'Kinek ajánlott?',p:'Dehidratált, fakó, fáradt bőrre. Anti-aging célokra kiválóan alkalmazható.'},{t:'Hogyan zajlik?',p:'Finom tűkkel, bőranalízis után személyre szabott koktéllal, kb. 45 perc.'},{t:'Kontraindikációk',p:'Terhesség, véralvadásgátló gyógyszerek, aktív herpes, lázas állapot.'}]},
+mezo_tn:{cat:'Deep Glow',title:'Needle-Free Glow',it:'Tű Nélküli Mezoterápia',meta:['50 perc','18 000 Ft-tól','3–5 alkalom','Fájdalommentes'],desc:'Elektroporáció technológiával tű nélkül juttatja a hatóanyagokat a bőrbe.',ss:[{t:'Kinek ajánlott?',p:'Tűfélő vendégeknek, fiatalabb korosztálynak, fenntartó kezelésként.'},{t:'Kontraindikációk',p:'Terhesség, elektromos implantátum, epilepszia esetén nem alkalmazható.'}]},
+rf_mezo:{cat:'Deep Glow',title:'RF Glow Fusion',it:'RF Mezoterápia',meta:['60 perc','20 000 Ft-tól','4–6 alkalom','Kellemes melegérzet'],desc:'Rádiófrekvenciás energia és hatóanyag-bevitel kombinációja. Feszesít, hidratál, csökkenti a ráncokat.',ss:[{t:'Kinek ajánlott?',p:'Anti-aging célokra, petyhüdt bőrre. 35+ korosztálynak különösen hatékony.'},{t:'Kontraindikációk',p:'Fémimplantátum, pacemaker, terhesség esetén kerülendő.'}]},
+hydra:{cat:'Fix The Glow',title:'Bright & Glow',it:'Hydra Tisztítás',meta:['60 perc','12 000 Ft-tól','Egyszeri is tökéletes','Fájdalommentes'],desc:'Vákuum és hidratáló szérum kombinációjával távolítja el a szennyeződéseket. Azonnali ragyogás.',ss:[{t:'Kinek ajánlott?',p:'Minden bőrtípusra. Száraz, dehidratált, tág pórusú bőrre különösen hatékony.'},{t:'Kontraindikációk',p:'Aktív akne, rosacea esetén előzetes konzultáció szükséges.'}]},
+oxypod:{cat:'Fix The Glow',title:'Oxy Glow',it:'Oxypod Kezelés',meta:['50 perc','14 000 Ft-tól','1–3 alkalom','Minden bőrtípus'],desc:'Oxigén és aktív összetevők segítségével mélyreható bőrmegújítás. Fényes és rugalmas bőrfelszín.',ss:[{t:'Kinek ajánlott?',p:'Fáradt, fakó, stresszhatásnak kitett bőrre. Esemény előtt is ideális.'},{t:'Kontraindikációk',p:'Aktív bőrbetegségek, nyílt sebek esetén kerülendő.'}]},
+fascialis:{cat:'Relax & Glow',title:'Manual Glow Sculpt',it:'Fasciális Arcmasszázs',meta:['45 perc','10 000 Ft-tól','Rendszeresen ajánlott','Fájdalommentes'],desc:'Mélyreható manuális technika a fascia felszabadítására. Természetes lifting hatás minden korosztálynak.',ss:[{t:'Kinek ajánlott?',p:'Minden korosztálynak. Feszült arcizmokkal, aszimmetriával küzdőknek különösen.'},{t:'Kontraindikációk',p:'Friss sérülések, aktív gyulladás, botox után 2 hétig nem ajánlott.'}]},
+lazerfjuv:{cat:'Glow Up',title:'Deep Glow Lift',it:'Lézeres Bőrfiatalítás',meta:['50 perc','22 000 Ft-tól','3–5 alkalom','Enyhe redness'],desc:'Nem invazív lézerkezelés, amely serkenti a kollagéntermelést és eltünteti a finom vonalakat.',ss:[{t:'Kinek ajánlott?',p:'Finom vonalakkal, ráncokkal, egyenetlen bőrtónussal küzdőknek.'},{t:'Kontraindikációk',p:'Aktív gyulladás, implantátum, terhesség, epilepszia esetén ellenjavallt.'}]},
+termikus:{cat:'Glow Up',title:'Thermal Glow',it:'Termikus Ionizáció (Hard & Soft)',meta:['55 perc','19 000 Ft-tól','6–8 alkalom','Kellemes melegérzet'],desc:'Hőenergiával serkenti a sejtek megújulását, feszesíti a bőrt, javítja a mikrocirkulációt.',ss:[{t:'Hard vs Soft',p:'Hard intenzívebb, mélyebb rétegekre hat. Soft kímélőbb, érzékenyebb bőrre is alkalmas.'},{t:'Kontraindikációk',p:'Fémimplantátum, pacemaker, terhesség esetén ellenjavallt.'}]},
+cellulit:{cat:'Body Glow',title:'Smooth Glow Body',it:'Cellulit Kezelés',meta:['60 perc','15 000 Ft-tól','8–10 alkalom','Hullámmasszázzsal kombinált'],desc:'Komplex testkezelési protokoll, amely hullámmasszázzsal kombinálva csökkenti a cellulit láthatóságát.',ss:[{t:'Kinek ajánlott?',p:'Mindenkinek, akit a cellulit zavar, különösen comb, fenék és has területén.'},{t:'Kontraindikációk',p:'Terhesség, trombózis, visszér, daganatos megbetegedés esetén ellenjavallt.'}]},
+hullam:{cat:'Body Glow',title:'Cool Glow Body',it:'Hullámmasszázs',meta:['45 perc','8 000 Ft-tól','Önálló & kombinált','Fájdalommentes'],desc:'Ritmikus technikával serkenti a nyirokrendszert, csökkenti a duzzanatot.',ss:[{t:'Kinek ajánlott?',p:'Duzzadt lábakra, fáradtság ellen, immunrendszer-erősítésre.'},{t:'Kontraindikációk',p:'Akut gyulladás, lázas állapot, trombózis esetén ellenjavallt.'}]}
+};
+function openModal(id){
+  var d=MD[id];if(!d)return;
+  var h='<div class="m-cat">✦ '+d.cat+'</div><h3>'+d.title+'</h3><div class="m-it">''+d.it+''</div>';
+  h+='<div class="m-meta">'+d.meta.map(function(m){return'<span>'+m+'</span>'}).join('')+'</div><p>'+d.desc+'</p>';
+  d.ss.forEach(function(s){h+='<div class="m-st">'+s.t+'</div><p>'+s.p+'</p>'});
+  h+='<div style="margin-top:1.8rem;display:flex;gap:.9rem;flex-wrap:wrap"><a href="kapcsolat.html" class="btn-glow">Book Your Glow</a><button class="btn-go" onclick="closeModal()">Bezárás</button></div>';
+  document.getElementById('mb').innerHTML=h;
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+function openTab(id){
+  document.querySelectorAll('.tbc').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.tb').forEach(function(b){b.classList.remove('active')});
+  var el=document.getElementById('tab-'+id);if(el)el.classList.add('active');
+  var btn=document.querySelector('[data-tab="'+id+'"]');if(btn)btn.classList.add('active');
+  window.history.replaceState(null,'','#tab-'+id);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var spr=document.createElement('div');
+  spr.style.cssText='position:fixed;top:0;left:0;z-index:300;height:2px;background:linear-gradient(to right,#8B6914,#F5DFA0);width:0%;pointer-events:none';
+  document.body.appendChild(spr);
+  window.addEventListener('scroll',function(){var e=document.documentElement;spr.style.width=(e.scrollTop/(e.scrollHeight-e.clientHeight)*100)+'%';});
+  var hash=window.location.hash;
+  if(hash){
+    var id=hash.replace('#tab-','');
+    var el=document.getElementById('tab-'+id);
+    if(el){
+      document.querySelectorAll('.tbc').forEach(function(t){t.classList.remove('active')});
+      document.querySelectorAll('.tb').forEach(function(b){b.classList.remove('active')});
+      el.classList.add('active');
+      var btn=document.querySelector('[data-tab="'+id+'"]');if(btn)btn.classList.add('active');
+    }
+  }
+});
+</script>
+</body>
+</html>
